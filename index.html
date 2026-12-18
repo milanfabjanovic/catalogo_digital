@@ -2202,9 +2202,9 @@ $('btnTema').onclick=()=>{const o=!document.body.classList.contains('noche');tem
 tema(gt()?gt()==='noche':mq.matches);
 if(mq.addEventListener)mq.addEventListener('change',e=>{if(!gt())tema(e.matches)})}
 datosSuc();anuncios();$('vTar').classList.toggle('on',modo==='tarjetas');$('vLis').classList.toggle('on',modo==='lista');
-/* Modo publicado: si el buscador está en un sitio web (https) y junto a él existe datos/productos.xlsx,
+/* Modo publicado: si el buscador está en un sitio web (https) y junto a él existe datos/datos.dat,
    lee de ahí los productos y las imágenes (imagenes/ + datos/imagenes.json). Sin internet usa la copia guardada. */
-const PUB={dir:'datos/',indice:'datos/indice.json',imgsOld:'datos/imagenes.json',xlsxOld:'productos.xlsx',img:'imagenes/'};
+const PUB={dir:'datos/',indice:'datos/indice.json',imgsOld:'datos/imagenes.json',xlsxOld:'datos.dat',img:'imagenes/'};
 let PUBLICADO=false;
 const pubUrl=(d,n)=>d+String(n).split('/').map(encodeURIComponent).join('/');
 async function cargarPublicado(){
