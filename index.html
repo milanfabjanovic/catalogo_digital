@@ -816,6 +816,28 @@ body.totem .tec{width:min(900px,98vw)}body.totem .tecK button{height:68px;font-s
 
 /* botón cerrar siempre por encima de los títulos (el título tenía position:relative y lo tapaba) */
 dialog:not(#dlg):not(.cot)>.cerrar{position:relative;z-index:6}
+
+/* ===== ajustes v12 ===== */
+/* categorías (lista): fondo de las fotos en verde claro muy sutil */
+body .fila.sim .simI::before{background:var(--simT,color-mix(in srgb,#73bf45 13%,#fff))}
+body.noche .fila.sim .simI{--simT:#fff}
+/* medidas: sin líneas de contorno; centradas y más largas */
+body .chip{min-width:104px;padding:9px 22px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+body #dlg .cab .chip{padding:7px 20px}
+body .chip:not(.on):not(:disabled),body .chip:not(.on):not(:disabled):is(:hover,:focus-visible){border-color:transparent;box-shadow:0 2px 10px rgba(20,40,30,.10)}
+body .chip.on,body .chip.on:is(:hover,:focus-visible):not(:disabled){border-color:transparent;box-shadow:0 6px 20px -6px rgba(115,191,69,.55)}
+body .cfAdd,body .cotB,body .cfAdd:not(:disabled):is(:hover,:focus-visible){border-color:transparent!important;box-shadow:0 8px 22px -8px rgba(79,154,44,.6)}
+body .cfAdd:disabled{box-shadow:none}
+body .qty{border:0;box-shadow:0 2px 10px rgba(20,40,30,.12);background:var(--sf)}
+body.noche .qty{border:0}
+/* barra de encabezado de la lista */
+body .fila.cab{font-size:.92rem;padding:15px 20px;min-height:54px;background:var(--sf);border:1px solid var(--borde);border-radius:20px;letter-spacing:.01em}
+/* etiquetas de estado: rellenas (nuevo, sin stock, oferta, imperdible, solo a pedido, pocas unidades) o solo punto de color */
+body .tg.ll,body .fila .nom .tgs .tg.ll{background:var(--c)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 38%,transparent)!important}
+body .tg.ll.ay,body .fila .nom .tgs .tg.ll.ay{color:#2a2200!important}
+body.noche .tg.ll,body.noche .fila .nom .tgs .tg.ll{background:var(--c)!important;color:#fff!important;border-color:transparent!important}
+body.noche .tg.ll.ay,body.noche .fila .nom .tgs .tg.ll.ay{color:#2a2200!important}
+body .tg.ll::before{display:none}
 </style>
 </head>
 <body>
@@ -1316,7 +1338,7 @@ function tagInfo(raw,rubro){
   if(!c){const n=norm(t);c=/sin stock|agotad|sin existencia|no disponible|descontinuad|sin disponibilidad/.test(n)?TCOL.rojo:/pedido|encargo|bajo demanda|importaci/.test(n)?TCOL.naranja:/fabricaci|a medida|personaliz|armado/.test(n)?TCOL.azul:/nuevo|novedad|oferta|promoci|liquidaci|en stock|disponible|stock/.test(n)?TCOL.verde:/ultim|pocas unidades|poco stock/.test(n)?TCOL.amarillo:TCOL.gris}
   return {t:t.charAt(0).toLocaleUpperCase('es')+t.slice(1),c};
 }
-const tagsHtml=l=>{const a=(l||[]).map(x=>tagInfo(x)).filter(x=>x.t);return a.length?`<div class="tgs">${a.map(x=>`<span class="tg" style="--c:${esc(x.c)};background:${esc(x.c)}${x.c===TCOL.amarillo?';color:#2a2200':''}">${esc(x.t)}</span>`).join('')}</div>`:''};
+const tagsHtml=l=>{const a=(l||[]).map(x=>tagInfo(x)).filter(x=>x.t);return a.length?`<div class="tgs">${a.map(x=>`<span class="tg${/(^|[^a-z])nuev[oa]s?([^a-z]|$)|sin stock|oferta|imperdible|solo (a )?pedido|pocas unidades/.test(norm(x.t))?' ll':''}${x.c===TCOL.amarillo?' ay':''}" style="--c:${esc(x.c)};background:${esc(x.c)}${x.c===TCOL.amarillo?';color:#2a2200':''}">${esc(x.t)}</span>`).join('')}</div>`:''};
 const rubroHtml=l=>{const a=(l||[]).map(x=>tagInfo(x,true)).filter(x=>x.t);return a.length?`<div class="rubros"><small>Rubro / uso</small><div class="rbs">${a.map(x=>`<button type="button" class="rb" data-rub="${esc(norm(x.t).trim())}" title="Ver los productos de este rubro" style="--c:${esc(x.c)}">${esc(x.t)}</button>`).join('')}</div></div>`:''};
 const unionEt=(vs,k)=>[...new Set(vs.flatMap(v=>v[k]))];
 const tagsComunes=vs=>vs.length?vs[0].et.filter(t=>vs.every(v=>v.et.includes(t))):[];
@@ -2199,12 +2221,11 @@ function tema(o){document.body.classList.toggle('noche',o);document.documentElem
 $('btnHome').onclick=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());marca=null;catSel=null;GCAT=null;q='';letra='';rub=[];$('q').value='';render();scrollTo(0,0)};
 $('btnTema').onclick=()=>{const o=!document.body.classList.contains('noche');tema(o);try{localStorage.setItem('visorTema',o?'noche':'dia')}catch(x){}};
 {const mq=matchMedia('(prefers-color-scheme: dark)'),gt=()=>{try{return localStorage.getItem('visorTema')}catch(x){return null}};
-tema(gt()?gt()==='noche':mq.matches);
-if(mq.addEventListener)mq.addEventListener('change',e=>{if(!gt())tema(e.matches)})}
+tema(gt()==='noche')}
 datosSuc();anuncios();$('vTar').classList.toggle('on',modo==='tarjetas');$('vLis').classList.toggle('on',modo==='lista');
-/* Modo publicado: si el buscador está en un sitio web (https) y junto a él existe datos/datos.dat,
+/* Modo publicado: si el buscador está en un sitio web (https) y junto a él existe datos/productos.xlsx,
    lee de ahí los productos y las imágenes (imagenes/ + datos/imagenes.json). Sin internet usa la copia guardada. */
-const PUB={dir:'datos/',indice:'datos/indice.json',imgsOld:'datos/imagenes.json',xlsxOld:'datos.dat',img:'imagenes/'};
+const PUB={dir:'datos/',indice:'datos/indice.json',imgsOld:'datos/imagenes.json',xlsxOld:'productos.xlsx',img:'imagenes/'};
 let PUBLICADO=false;
 const pubUrl=(d,n)=>d+String(n).split('/').map(encodeURIComponent).join('/');
 async function cargarPublicado(){
@@ -2212,7 +2233,9 @@ async function cargarPublicado(){
   try{
     let ind=null;
     try{const ri=await fetch(PUB.indice,{cache:'no-cache'});if(ri.ok)ind=await ri.json()}catch(e){}
-    const xl=ind&&Array.isArray(ind.excel)&&ind.excel.length?ind.excel:[PUB.xlsxOld];
+    let xl=ind&&Array.isArray(ind.excel)?ind.excel.map(String):[];
+    if(!xl.some(n=>/(^|\/)datos\.dat$/i.test(n)))xl.push('datos.dat'); /* archivo estándar aunque el índice no lo mencione */
+    if(xl.length===1)xl.push(PUB.xlsxOld);
     let im=ind&&Array.isArray(ind.imagenes)?ind.imagenes:null;
     if(!im){try{const ri=await fetch(PUB.imgsOld,{cache:'no-cache'});if(ri.ok)im=await ri.json()}catch(e){}}
     /* cada Excel se suma al anterior igual que la carga manual: productos nuevos se agregan y los existentes se actualizan */
@@ -2221,11 +2244,11 @@ async function cargarPublicado(){
       try{
         const r=await fetch(pubUrl(PUB.dir,n),{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
         let a;
-        if(/\.dat$/i.test(n)){a=[JSON.parse(new TextDecoder().decode(await abrirSello(await r.arrayBuffer())))]}
+        if(/\.dat$/i.test(n)){const j=JSON.parse(new TextDecoder().decode(await abrirSello(await r.arrayBuffer())));a=Array.isArray(j)?j:Array.isArray(j.marcas)?j.marcas:[j]}
         else a=deFilas(await leerXlsx(await r.arrayBuffer()));
         a.forEach(m=>{m.id??=norm(m.nombre||'').replace(/[^a-z0-9]+/g,'-')});norma(a);
         fusionar(a,false);ok++;
-      }catch(e){console.warn('[Buscador] No se pudo leer '+n,e)}
+      }catch(e){if(!/HTTP 404/.test(String(e&&e.message)))console.warn('[Buscador] No se pudo leer '+n,e)}
     }
     if(!ok){D=D0;return false}
     ESBASE=false;
