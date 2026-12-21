@@ -867,6 +867,23 @@ html body .fila.cab{padding:8px 20px;min-height:0;height:auto;font-size:.88rem;l
 .recBox h3{margin:0 0 2px;font-size:1.15rem;color:var(--oscuro)}
 .recBox p{margin:0 0 14px;font-size:.85rem;color:var(--mu)}
 body.noche .recBox h3{color:#fff}
+
+/* buscador: botón borrar (reemplaza la × nativa) en el lugar del teclado; teclado junto a los botones de vista */
+.bq input::-webkit-search-cancel-button,.bq input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.bq input{padding-right:52px!important}
+.bq #btnClr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;min-width:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.bq #btnClr[hidden]{display:none}
+.bq #btnClr svg{width:16px;height:16px}
+.vistas #btnTec{position:static;transform:none}
+body.totem .bq #btnClr{width:46px;height:46px;right:8px}
+body.totem .vistas #btnTec{width:54px;height:54px}
+/* cotización oculta por ahora (el código queda listo para activarla más adelante) */
+.cotFab,#cotFab,.cotf,.mAdd:not(.mSel),#dlgCot,#dlgVer{display:none!important}
+body .mw .mini.tieneAdd,body #dlg .comp .mw .mini.tieneAdd{padding-right:14px!important}
+
+/* efecto al presionar: suave (las tarjetas grandes casi no se hunden) */
+html body button:not(:disabled):active{transform:scale(.97)}
+html body :is(button.card,.card,button.marca,.fila,.mini,button.rubro,.sim):not(:disabled):active{transform:scale(.992)!important;transition:transform .12s ease}
 </style>
 </head>
 <body>
@@ -877,7 +894,7 @@ body.noche .recBox h3{color:#fff}
 </header>
 <input id="file" type="file" accept=".xlsx,.csv,.json" hidden>
 <main>
-  <div class="caja buscar"><div class="bq"><button id="btnHome" type="button" title="Volver al inicio" aria-label="Volver al inicio" data-ico="casa"></button><button id="btnTec" type="button" title="Teclado en pantalla" aria-label="Teclado en pantalla" aria-expanded="false" data-ico="teclado"></button><input id="q" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar por código o palabra"></div><span class="vistas"><button id="vTar" title="Ver como tarjetas" aria-label="Ver como tarjetas" data-ico="kgrid"></button><button id="vLis" title="Ver como lista" aria-label="Ver como lista" data-ico="list"></button></span></div>
+  <div class="caja buscar"><div class="bq"><button id="btnHome" type="button" title="Volver al inicio" aria-label="Volver al inicio" data-ico="casa"></button><input id="q" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar por código o palabra"><button id="btnClr" type="button" title="Borrar texto" aria-label="Borrar texto" data-ico="x" hidden></button></div><span class="vistas"><button id="btnTec" type="button" title="Teclado en pantalla" aria-label="Teclado en pantalla" aria-expanded="false" data-ico="teclado"></button><button id="vTar" title="Ver como tarjetas" aria-label="Ver como tarjetas" data-ico="kgrid"></button><button id="vLis" title="Ver como lista" aria-label="Ver como lista" data-ico="list"></button></span></div>
   <div id="filtro" class="filtro"><button type="button" id="fltTog" class="fltTog" aria-expanded="false" aria-controls="fltP"></button>
     <div id="fltP" class="fltP" role="dialog" aria-label="Filtrar" hidden><div class="fltT">Por letra</div><div id="abc" class="abc" role="group" aria-label="Filtrar por letra"></div><div class="fltT" id="fltTR" hidden>Por rubro</div><div id="rubros" class="abc frub" role="group" aria-label="Filtrar por rubro" hidden></div></div></div>
   <div class="top" id="top" hidden><button id="volver" title="Volver" aria-label="Volver" data-ico="kizq"></button><div><h2 id="tit"></h2><small id="sub"></small></div></div>
@@ -1370,7 +1387,7 @@ function render0(){mosStop();
         cats.forEach(c=>pool.filter(u=>u.p.cat===c).forEach(u=>sumar({m:u.m,u,p:u.p,k:9})))}
       if(rec.length<6)r.slice(0,4).forEach(x=>x.u.vars.forEach(v=>complementos(v).forEach(c=>{const y=unidadDe(c.m,c.p);if(y)sumar({m:c.m,u:y,p:c.p,k:9})})));
     }
-    const nr=r.length;$('tit').textContent=nr+(nr===1?' resultado':' resultados')+($('tit').textContent.replace(/^\d+ resultados?/,''));
+    if(q){const nr=r.length;$('tit').textContent=nr+(nr===1?' resultado':' resultados')+($('tit').textContent.replace(/^\d+ resultados?/,''))}
     v.innerHTML=r.length?prods(r.map(x=>tarjeta(x.u,!M,x.k===0?x.p:null)).join(''))+(rec.length?`<aside class="recBox" aria-label="Productos similares"><h3>Te podría interesar…</h3><p>Productos similares o relacionados con su búsqueda</p>${grupo(rec.map(x=>tarjeta(x.u,!M,null)).join(''))}</aside>`:''):vacioHtml();
   }else if(M){
     const cs=categorias(M);
@@ -1540,7 +1557,8 @@ $('vista').onclick=e=>{
   const c=e.target.closest('[data-c]'),b=e.target.closest('.marca,.fila.sim');
   if(c)detalle(c.dataset.m,c.dataset.c,!!c.dataset.g);else if(b){if(b.dataset.cat!==undefined)catSel=b.dataset.cat;else{marca=b.dataset.m;catSel=null;q='';letra='';rub=[];$('q').value=''}render();scrollTo(0,0)}
 };
-$('q').oninput=e=>{q=e.target.value.trim();if(q)GCAT=null;render()};
+$('q').oninput=e=>{q=e.target.value.trim();if(q)GCAT=null;$('btnClr').hidden=!e.target.value;render()};
+$('btnClr').onclick=()=>{const i=$('q');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));if(!$('tec')||$('tec').hidden)i.focus()};
 /* Teclado en pantalla: se escribe con el mouse o el dedo; se puede mover, fijar y cerrar */
 (function(){
   const T=$('tec'),K=$('tecK'),B=$('btnTec'),P=$('tecPin'),LS='bp_tecpos';let inp=$('q');const setInp=x=>{if(inp&&inp!==x)inp.inputMode='';inp=x;if(!T.hidden)inp.inputMode='none'};
