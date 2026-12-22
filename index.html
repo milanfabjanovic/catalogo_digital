@@ -846,11 +846,13 @@ body dialog .cerrar svg,body dialog .cerrar svg *{stroke:currentColor!important;
 body.noche dialog .cerrar,body.noche dialog .cerrar:hover{color:#fff!important;-webkit-text-fill-color:#fff;background-color:rgba(60,66,64,.85)!important;border-color:rgba(255,255,255,.2)!important}
 
 /* pantallas bajas (oficina / laptops / ultra anchas con poca altura): la columna central entera se desplaza para ver toda la información */
-@media(min-width:801px) and (max-height:860px){
+@media(min-width:801px){
  body #dlg .inf{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;padding-right:6px}
  body #dlg .cuerpo{flex:0 0 auto;overflow:visible;min-height:0}
 }
 body #dlg .inf{scrollbar-width:thin}
+body #dlg .inf{padding-bottom:12px}
+@media(min-width:801px){html body #dlg #dc.hb .det{max-height:calc(96vh - 96px)}}
 
 /* botón cerrar ROJO (todas las ventanas e imagen ampliada) */
 html body dialog button.cerrar.cerrar:not(#rojo),html body #zm button.zmx.zmx:not(#rojo),html body dialog button.cerrar.cerrar:not(#rojo):focus,html body dialog button.cerrar.cerrar:not(#rojo):active{color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(180deg,#e4574a,#c9382b)!important;background-color:#d6453a!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 14px -3px rgba(201,56,43,.6),0 1px 0 rgba(255,255,255,.35) inset!important;outline:none}
@@ -1010,10 +1012,62 @@ html body .cmpT1{width:28px!important;height:28px!important;min-width:0!importan
 .cmpT1 svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .cmpT1.oc svg{transform:rotate(-90deg)}
 html body .cmpT1:hover{box-shadow:0 6px 16px -6px rgba(115,191,69,.6),0 1px 0 rgba(255,255,255,.85) inset!important;border-color:rgba(115,191,69,.45)!important}
-.cmpC.col{padding:10px 16px;cursor:pointer;display:flex;align-items:center;min-height:0}
-.cmpMas{font-size:.78rem;color:var(--mu);font-weight:600}
+.cmpC.red{padding-top:10px;padding-bottom:10px}
+.cmpCh1w{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cmpVs.ch{max-height:none;overflow:visible;padding:0;margin-bottom:6px}.cmpVs.ch .cmpV1{border:0;padding:0}
+html body button.cmpSel{display:inline-flex;align-items:center;height:28px;padding:0 12px;width:auto!important;margin:0;cursor:pointer;font:inherit;font-weight:600;font-size:.82rem;color:var(--texto)!important;border-radius:999px!important;background:var(--sf2,rgba(255,255,255,.6))!important;border:1px solid var(--borde)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset!important}
+html body button.cmpSel:hover{border-color:rgba(115,191,69,.55)!important}
+html body button.cmpSel.on{background:linear-gradient(180deg,rgba(196,238,166,.8),rgba(150,214,108,.62))!important;color:#1d5a0e!important;border-color:rgba(115,191,69,.55)!important;box-shadow:0 6px 16px -8px rgba(115,191,69,.6),0 1px 0 rgba(255,255,255,.8) inset!important}
+.cmpV1.sel .cmpVl{color:#1d5a0e}.cmpV1.sel .cmpVl::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#73bf45;margin-right:7px}
+html body .cmpMasC{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px!important;width:auto!important;cursor:pointer;font:inherit;font-weight:700;font-size:.74rem;color:var(--mu)!important;background:var(--sf)!important;border:1px dashed rgba(110,125,118,.45)!important;box-shadow:none!important;margin:0}
+html body .cmpMasC:hover{color:var(--texto)!important;border-color:rgba(115,191,69,.55)!important}
 .cmpL{min-width:0}.cmpG{grid-template-columns:128px repeat(var(--n),minmax(200px,1fr))}
 @media(max-width:700px){.cmpG{grid-template-columns:96px repeat(var(--n),minmax(190px,1fr))}}
+
+/* ficha: lista larga de medidas */
+.det .chips:not(.abierto)>.chip.xt{display:none}
+html body .medMas{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;margin-top:10px;width:auto!important;cursor:pointer;font:inherit;font-weight:700;font-size:.82rem;color:var(--texto)!important;border-radius:999px!important;background:var(--sf)!important;border:1px solid var(--borde)!important;box-shadow:0 4px 14px -8px rgba(20,40,30,.3),0 1px 0 rgba(255,255,255,.8) inset!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html body .medMas span{display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 6px;border-radius:999px;background:rgba(115,191,69,.2);color:#1d5a0e;font-size:.72rem}
+html body .medMas:hover{border-color:rgba(115,191,69,.5)!important;box-shadow:0 8px 20px -8px rgba(115,191,69,.55),0 1px 0 rgba(255,255,255,.85) inset!important}
+
+/* admin: sin línea oscura en el encabezado */
+html body.admin header{border-top-color:var(--borde)}
+
+/* ventana "Cargar datos" en glass */
+html body dialog#ayuda{width:min(620px,94vw);padding:24px 26px 22px}
+#ayuda h2{margin:0 0 4px}
+#ayuda .ayS{margin:16px 0 8px;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);display:flex;align-items:center;gap:8px}
+#ayuda .ayS::before{content:"";width:7px;height:7px;border-radius:50%;background:#73bf45}
+#ayuda .ayG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ayuda .ayG .acciones.ayW{grid-column:1/-1}
+html body #ayuda .acciones{margin:0;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:20px;cursor:pointer;background:var(--sf);border:1px solid var(--borde);box-shadow:0 6px 18px -12px rgba(20,40,30,.3),0 1px 0 rgba(255,255,255,.75) inset;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:box-shadow .15s,border-color .15s,transform .1s}
+html body #ayuda .acciones[hidden]{display:none}
+html body #ayuda .acciones:hover{border-color:rgba(115,191,69,.5);box-shadow:0 10px 24px -12px rgba(115,191,69,.55),0 1px 0 rgba(255,255,255,.85) inset}
+html body #ayuda .acciones:active{transform:scale(.99)}
+html body #ayuda .acciones>button{flex:none;width:40px;height:40px;padding:0;border-radius:50%!important;display:grid;place-items:center;color:var(--texto)!important;background:rgba(255,255,255,.75)!important;border:1px solid var(--borde)!important;box-shadow:0 2px 8px -4px rgba(20,40,30,.3),0 1px 0 rgba(255,255,255,.9) inset!important}
+#ayuda .acciones>button svg{width:20px;height:20px}
+#ayuda .acciones>span{font-size:.9rem;font-weight:600;line-height:1.25;color:var(--texto);min-width:0}
+html body #ayuda .acciones.ayR>span,html body #ayuda .acciones.ayR>button{color:#b3342a!important}
+html body #ayuda .acciones.ayR:hover{border-color:rgba(201,56,43,.45);box-shadow:0 10px 24px -12px rgba(201,56,43,.45),0 1px 0 rgba(255,255,255,.85) inset}
+html body #ayuda .chkR{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:var(--sf);border:1px solid var(--borde);box-shadow:0 1px 0 rgba(255,255,255,.75) inset;opacity:1;cursor:pointer}
+#ayuda .chkR span{display:flex;flex-direction:column;gap:2px;font-size:.88rem}#ayuda .chkR small{color:var(--mu);font-size:.78rem}
+html body #ayuda .chkR input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border-radius:8px;border:1.5px solid rgba(110,125,118,.5);background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;padding:0}
+html body #ayuda .chkR input:checked{background:linear-gradient(180deg,rgba(196,238,166,.95),rgba(150,214,108,.8));border-color:rgba(115,191,69,.8)}
+html body #ayuda .chkR input:checked::after{content:"";width:5px;height:10px;border:solid #1d5a0e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#ayuda .ayudaImg{font-size:.8rem;color:var(--mu);line-height:1.5;margin:8px 4px 0}
+#ayuda .ayD{margin:10px 0 0;border-radius:18px;background:var(--sf);border:1px solid var(--borde);padding:0 14px;box-shadow:0 1px 0 rgba(255,255,255,.75) inset}
+#ayuda .ayD summary{cursor:pointer;padding:11px 0;font-size:.86rem;font-weight:700;color:var(--texto);list-style:none;display:flex;justify-content:space-between;align-items:center}
+#ayuda .ayD summary::-webkit-details-marker{display:none}
+#ayuda .ayD summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+#ayuda .ayD[open] summary::after{transform:rotate(-135deg)}
+#ayuda .ayD .ayudaImg{margin:0 0 12px}
+html body #ayuda .prog{margin-top:16px;padding:12px 14px;border-radius:18px;background:var(--sf);border:1px solid var(--borde);box-shadow:0 1px 0 rgba(255,255,255,.75) inset}
+#ayuda .prog .pt{margin-bottom:8px}
+html body #ayuda .prog .pb{height:12px;border-radius:99px;background:rgba(110,125,118,.16);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(20,40,30,.18) inset;overflow:hidden}
+html body #ayuda .prog .pb i{background:linear-gradient(180deg,#a9e47f,#73bf45);box-shadow:0 0 10px rgba(115,191,69,.55),0 1px 0 rgba(255,255,255,.55) inset}
+html body #ayuda .prog.err .pb i{background:linear-gradient(180deg,#ef7d73,#d9534f);box-shadow:none}
+body.noche #ayuda .acciones>button{background:rgba(255,255,255,.1)!important}
+@media(max-width:560px){#ayuda .ayG{grid-template-columns:1fr}html body dialog#ayuda{padding:20px 16px}}
 </style>
 </head>
 <body>
@@ -1055,20 +1109,32 @@ html body .cmpT1:hover{box-shadow:0 6px 16px -6px rgba(115,191,69,.6),0 1px 0 rg
 <dialog id="dlg"><button type="button" class="fBack" id="fBack" hidden title="Volver al producto anterior"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button><button class="cerrar" data-cerrar title="Cerrar ventana" aria-label="Cerrar ventana" data-ico="x"></button><div id="dc"></div><div id="zm" hidden role="dialog" aria-label="Imagen ampliada"><button type="button" class="cerrar zmx" id="zmX" title="Cerrar imagen" aria-label="Cerrar imagen" data-ico="x"></button><button type="button" class="zmN" id="zmP" title="Anterior" aria-label="Imagen anterior">‹</button><img id="zmImg" alt=""><button type="button" class="zmN" id="zmS" title="Siguiente" aria-label="Imagen siguiente">›</button><span id="zmC"></span></div></dialog>
 <dialog id="ayuda"><button class="cerrar" data-cerrar title="Cerrar ventana" aria-label="Cerrar ventana" data-ico="x"></button>
   <h2>Cargar datos</h2>
-  <div class="acciones"><button id="elegir" title="Cargar archivo" aria-label="Cargar archivo" data-ico="up"></button><span>Cargar Excel, CSV o JSON</span></div>
-  <label class="chkR"><input type="checkbox" id="reempMarca"><span>Reemplazar las marcas del archivo (elimina los productos que ya no figuran en él)</span></label>
-  <p class="ayudaImg">Se <b>agregan los productos nuevos</b> y se <b>actualizan los existentes</b>, según su código. Las demás marcas no se modifican, por lo que puede cargar un archivo por marca.</p>
-  <div class="acciones"><button id="elegirZip" title="Cargar paquete .zip" aria-label="Cargar paquete .zip" data-ico="up"></button><span>Cargar paquete (.zip con Excel e imágenes)</span></div>
+  <p class="ayS">Productos</p>
   <input id="fileZip" type="file" accept=".zip,application/zip" hidden>
-  <div class="acciones"><button id="plant" title="Descargar plantilla" aria-label="Descargar plantilla" data-ico="kbaja"></button><span>Descargar plantilla</span></div>
-  <div class="acciones"><button id="elegirDir" title="Cargar carpeta de imágenes" aria-label="Cargar carpeta de imágenes" data-ico="up"></button><span>Cargar carpeta de imágenes</span></div>
+  <div class="ayG">
+  <div class="acciones"><button id="elegir" title="Cargar archivo" aria-label="Cargar archivo" data-ico="up"></button><span>Cargar Excel, CSV o JSON</span></div>
+  <div class="acciones"><button id="elegirZip" title="Cargar paquete .zip" aria-label="Cargar paquete .zip" data-ico="up"></button><span>Cargar paquete (.zip)</span></div>
+  <div class="acciones ayW"><button id="plant" title="Descargar plantilla" aria-label="Descargar plantilla" data-ico="kbaja"></button><span>Descargar plantilla</span></div>
+  </div>
+  <label class="chkR"><input type="checkbox" id="reempMarca"><span><b>Reemplazar las marcas del archivo</b><small>Elimina los productos que ya no figuran en él.</small></span></label>
+  <p class="ayudaImg">Se <b>agregan los productos nuevos</b> y se <b>actualizan los existentes</b>, según su código. Las demás marcas no se modifican.</p>
+  <p class="ayS">Imágenes</p>
+  <div class="ayG">
+  <div class="acciones"><button id="elegirDir" title="Cargar carpeta de imágenes" aria-label="Cargar carpeta de imágenes" data-ico="up"></button><span>Cargar carpeta</span></div>
   <div class="acciones"><button id="elegirImgs" title="Cargar imágenes sueltas" aria-label="Cargar imágenes sueltas" data-ico="up"></button><span>Cargar imágenes sueltas</span></div>
+  </div>
   <input id="fileDir" type="file" webkitdirectory multiple hidden><input id="fileImgs" type="file" accept="image/*,.glb,.gltf,model/gltf-binary" multiple hidden>
-  <p class="ayudaImg">Las imágenes se asocian por el código incluido en el nombre del archivo (interno, 2 o proveedor), por ejemplo <b>43689-100010VN-1.jpg</b>. Para varias fotos use <b>-1, -2, -3</b>. Logo: <b>LOGO-MARCA.png</b>. Modelos 3D: archivos <b>.glb</b> con el código en el nombre, o indicados en la columna <b>modelo3d</b>. La columna <b>imagen</b> del Excel tiene prioridad.</p>
-  <div class="acciones"><button id="expProt" title="Exportar datos protegidos para publicar" aria-label="Exportar datos protegidos para publicar" data-ico="kbaja"></button><span>Exportar datos protegidos para publicar (.dat)</span></div>
-  <div class="acciones" hidden><button id="idxImgs" title="Descargar índice para publicar" aria-label="Descargar índice para publicar" data-ico="kbaja"></button><span>Descargar índice para publicar (Excel e imágenes)</span></div>
-  <div class="acciones"><button id="borrarImgs" title="Eliminar imágenes cargadas" aria-label="Eliminar imágenes cargadas" data-ico="trash"></button><span>Eliminar imágenes cargadas</span></div>
-  <div class="acciones"><button id="reset" title="Restablecer" aria-label="Restablecer" data-ico="trash"></button><span>Restablecer</span></div>
+  <details class="ayD"><summary>¿Cómo nombrar las imágenes?</summary><p class="ayudaImg">Se asocian por el código incluido en el nombre del archivo (interno, 2 o proveedor), por ejemplo <b>43689-100010VN-1.jpg</b>. Para varias fotos use <b>-1, -2, -3</b>. Logo: <b>LOGO-MARCA.png</b>. Modelos 3D: archivos <b>.glb</b> con el código en el nombre, o indicados en la columna <b>modelo3d</b>. La columna <b>imagen</b> del Excel tiene prioridad.</p></details>
+  <p class="ayS">Publicar</p>
+  <div class="ayG">
+  <div class="acciones ayW"><button id="expProt" title="Exportar datos protegidos para publicar" aria-label="Exportar datos protegidos para publicar" data-ico="kbaja"></button><span>Exportar datos protegidos (.dat)</span></div>
+  <div class="acciones ayW"><button id="idxImgs" title="Descargar índice de imágenes para publicar" aria-label="Descargar índice de imágenes para publicar" data-ico="kbaja"></button><span>Descargar índice de imágenes (indice.json)</span></div>
+  </div>
+  <p class="ayS">Mantenimiento</p>
+  <div class="ayG">
+  <div class="acciones ayR"><button id="borrarImgs" title="Eliminar imágenes cargadas" aria-label="Eliminar imágenes cargadas" data-ico="trash"></button><span>Eliminar imágenes cargadas</span></div>
+  <div class="acciones ayR"><button id="reset" title="Restablecer" aria-label="Restablecer" data-ico="trash"></button><span>Restablecer datos</span></div>
+  </div>
   <div id="prog" class="prog" hidden role="status" aria-live="polite"><div class="pt"><span id="pbt">Preparando…</span><b id="pbp">0%</b></div><div class="pb"><i id="pbi"></i></div></div>
 </dialog>
 <dialog id="dlgClave">
@@ -1806,6 +1872,8 @@ async function subirImgs(lista){
 $('idxImgs').onclick=()=>{
   const im=[...LIB.files.values()].map(f=>f.name).sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
   let xl=[];try{xl=JSON.parse(localStorage.getItem('bp_archivos')||'[]')}catch(e){}
+  /* el sitio publicado lee los .dat protegidos (uno por marca), no los Excel */
+  if(!ESBASE&&D.length)xl=D.map(m=>m.id+'.dat');
   const b=$('prog');b.hidden=false;
   if(!im.length&&!xl.length){b.classList.add('err');$('pbt').textContent='Primero cargue el Excel y las imágenes.';return}
   b.classList.remove('err');
@@ -2459,6 +2527,8 @@ async function cargarPublicado(){
     if(!im){try{const ri=await fetch(PUB.imgsOld,{cache:'no-cache'});if(ri.ok)im=await ri.json()}catch(e){}}
     /* cada Excel se suma al anterior igual que la carga manual: productos nuevos se agregan y los existentes se actualizan */
     const nuevoD=[],D0=D;D=nuevoD;let ok=0;
+    /* si el índice nombra un Excel, se prefiere su versión protegida .dat (mismo nombre) */
+    xl=xl.flatMap(n=>/\.xlsx?$/i.test(n)?[n.replace(/\.xlsx?$/i,'.dat'),n]:[n]);xl=[...new Set(xl)];
     for(const n of xl){
       try{
         const r=await fetch(pubUrl(PUB.dir,n),{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
@@ -2827,26 +2897,42 @@ document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.close
 /* ventana */
 const txt=v=>String(v==null?'':v).trim();
 const lista=a=>[...new Set(a.filter(Boolean))];
-function datos(u){
-  const vs=u.vars,p=u.p,chip=t=>`<span class="cmpCh1">${esc(t)}</span>`;
+const it0=(vs,i)=>{const v=vs[i]||vs[0];return {l:v.med.map(m=>m[1]).join(' · ')||v.nombre||v.np||'',a:v.ci,b:v.c2}};
+function datos(u,sel,sk){
+  const vs=u.vars,p=u.p;
+  const ix0=Math.max(0,vs.findIndex(v=>v===p||(v.ci&&v.ci===p.ci&&v.c2===p.c2)));
+  const ix=(sel!=null&&sel>=0&&sel<vs.length)?sel:ix0;
+  const cur=(vs[ix]||p).med||[];
+  const chip=(t,a)=>{const on=cur.some(z=>z[0]===a&&z[1]===t);return vs.length>1&&a!=null?`<button type="button" class="cmpCh1 cmpSel${on?' on':''}" data-a="${esc(a)}" data-v="${esc(t)}" data-s="${esc(sk)}" aria-pressed="${on}">${esc(t)}</button>`:`<span class="cmpCh1">${esc(t)}</span>`};
   const atr=atributos(u);
   const medT=[...atr].map(([a,v])=>a+':'+[...v].join('|')).join(';');
-  const med=[...atr].map(([a,vals])=>`<div class="cmpAt">${/^medidas?$/i.test(norm(a).trim())?'':`<small>${esc(a)}</small>`}<div class="cmpCh">${[...vals].sort((x,y)=>x.localeCompare(y,'es',{numeric:true})).map(chip).join('')}</div></div>`).join('');
+  const med=[...atr].map(([a,vals])=>`<div class="cmpAt">${/^medidas?$/i.test(norm(a).trim())?'':`<small>${esc(a)}</small>`}<div class="cmpCh">${[...vals].sort((x,y)=>x.localeCompare(y,'es',{numeric:true})).map(x=>chip(x,a)).join('')}</div></div>`).join('');
   const cb=(l,v)=>v?`<span class="cmpCod"><small>${l}</small><b>${esc(v)}</b></span>`:'';
   let cod,codT;
   if(vs.length>1){
     const it=vs.map(v=>({l:v.med.map(m=>m[1]).join(' · ')||v.nombre||v.np||'',a:v.ci,b:v.c2}));
     codT=JSON.stringify(it);
-    cod=`<div class="cmpVs">${it.map(x=>`<div class="cmpV1"><span class="cmpVl">${esc(x.l)}</span>${cb('Cód. 1',x.a)}${cb('Cód. 2',x.b)}</div>`).join('')}</div>`;
+    cod=`<div class="cmpVs">${it.map((x,i)=>`<div class="cmpV1${i===ix?' sel':''}"><span class="cmpVl">${esc(x.l)}</span>${cb('Cód. 1',x.a)}${cb('Cód. 2',x.b)}</div>`).join('')}</div>`;
   }else{codT=[p.ci,p.c2].join('|');cod=`<div class="cmpCs">${cb('Cód. 1',p.ci)}${cb('Cód. 2',p.c2)}</div>`}
   const rl=[...ruMap(u).values()];
   const ru=rl.length?`<div class="cmpCh">${rl.map(x=>`<span class="cmpRb" style="--c:${esc(x.c)}">${esc(x.t)}</span>`).join('')}</div>`:'';
   const etL=vs.length>1?tagsComunes(vs):p.et;
-  const d=(vs.find(v=>v.desc)||{}).desc||'';
+  const d=((vs[ix]||{}).desc)||(vs.find(v=>v.desc)||{}).desc||'';
   const desc=txt(d).replace(/[*_#>`]/g,'').replace(/\s+/g,' ');
+  /* versión reducida: solo la variante elegida / primera, y "+N más" */
+  const mas=n=>n>0?`<button type="button" class="cmpMasC" data-k="@K">+${n} más</button>`:'';
+  let codC=null,medC=null,ruC=null,etC=null,descC=null;
+  if(vs.length>1){const x=it0(vs,ix);codC=`<div class="cmpVs ch"><div class="cmpV1"><span class="cmpVl">${esc(x.l)}</span>${cb('Cód. 1',x.a)}${cb('Cód. 2',x.b)}</div></div>${mas(vs.length-1)}`}
+  const selMed=a=>{const m=(vs[ix]||p).med||[];const f=m.find(z=>z[0]===a);return f?f[1]:null};
+  let hayMed=false;
+  const medR=[...atr].map(([a,vals])=>{const all=[...vals].sort((x,y)=>x.localeCompare(y,'es',{numeric:true}));const sel=selMed(a);const one=sel!=null?sel:all[0];if(all.length>1)hayMed=true;return `<div class="cmpAt">${/^medidas?$/i.test(norm(a).trim())?'':`<small>${esc(a)}</small>`}<div class="cmpCh">${chip(one,a)}${mas(all.length-1)}</div></div>`}).join('');
+  if(hayMed)medC=medR;
+  if(rl.length>1)ruC=`<div class="cmpCh"><span class="cmpRb" style="--c:${esc(rl[0].c)}">${esc(rl[0].t)}</span>${mas(rl.length-1)}</div>`;
+  if(etL.length>1)etC=`<div class="cmpCh1w">${tagsHtml(etL.slice(0,1))}${mas(etL.length-1)}</div>`;
+  if(desc.length>90)descC=esc(desc.slice(0,90).replace(/\s+\S*$/,''))+'… '+mas(1).replace('+1 más','ver más');
   return {cat:{h:`<b>${esc(u.m.nombre)}</b>${p.cat?`<span class="cmpCt">${esc(p.cat)}</span>`:''}`,t:u.m.nombre+'|'+(p.cat||'')},
-    et:{h:tagsHtml(etL),t:etL.join('|')},cod:{h:cod,t:codT},med:{h:med,t:medT},ru:{h:ru,t:rl.map(x=>x.t).join('|')},
-    desc:{h:desc.length>260?esc(desc.slice(0,260).replace(/\s+\S*$/,''))+'…':esc(desc),t:desc.slice(0,260)}};
+    et:{h:tagsHtml(etL),hc:etC,t:etL.join('|')},cod:{h:cod,hc:codC,t:codT},med:{h:med,hc:medC,t:medT},ru:{h:ru,hc:ruC,t:rl.map(x=>x.t).join('|')},
+    desc:{hc:descC,h:desc.length>260?esc(desc.slice(0,260).replace(/\s+\S*$/,''))+'…':esc(desc),t:desc.slice(0,260)}};
 }
 function tabla(){
   const its=CMP.map(it=>({it,u:resolver(it)})).filter(x=>x.u);
@@ -2854,7 +2940,7 @@ function tabla(){
   const T=$('cmpTab');
   $('cmpS').textContent=its.length<2?'Agregue al menos 2 productos con el botón "Comparar" de cada tarjeta.':its.length+' productos · '+(its.length<MAX?'puede agregar hasta '+(MAX-its.length)+' más':'máximo alcanzado');
   if(!its.length){T.innerHTML='<p class="cmpVac">Todavía no hay productos para comparar.</p>';return}
-  const D_=its.map(x=>datos(x.u));
+  const D_=its.map(x=>datos(x.u,SEL[key(x.it.m,x.it.c)],key(x.it.m,x.it.c)));
   const filas=[['Categoría','cat'],['Etiquetas','et'],['Código','cod'],['Medidas','med'],['Rubro / uso','ru'],['Descripción','desc']];
   const solo=SOLO&&its.length>1;
   let h=`<div class="cmpG" style="--n:${its.length}"><div class="cmpL"></div>`;
@@ -2862,16 +2948,27 @@ function tabla(){
   filas.forEach(([t,k])=>{
     const vals=D_.map(d=>d[k]);if(!vals.some(v=>v.h))return;
     const igual=its.length>1&&vals.every(v=>v.t===vals[0].t);if(solo&&igual)return;
-    const oc=COLS.has(k);h+=`<div class="cmpL${igual?' ig':' df'}"><span>${t}</span><button type="button" class="cmpT1${oc?' oc':''}" data-k="${k}" aria-expanded="${!oc}" aria-label="${oc?'Mostrar':'Ocultar'} ${t}" title="${oc?'Mostrar':'Ocultar'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>`+vals.map(v=>oc?`<div class="cmpC col${igual?' ig':''}" data-k="${k}" title="Mostrar"><span class="cmpMas">Oculto · toque para mostrar</span></div>`:`<div class="cmpC${igual?' ig':''}">${v.h?v.h:'<span class="cmpNo">—</span>'}</div>`).join('');
+    const puede=vals.some(v=>v.hc);const oc=puede&&COLS.has(k);
+    h+=`<div class="cmpL${igual?' ig':' df'}"><span>${t}</span>${puede?`<button type="button" class="cmpT1${oc?' oc':''}" data-k="${k}" aria-expanded="${!oc}" aria-label="${oc?'Mostrar todo':'Reducir'} ${t}" title="${oc?'Mostrar todo':'Reducir'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`:''}</div>`+vals.map(v=>`<div class="cmpC${igual?' ig':''}${oc&&v.hc?' red':''}">${(oc&&v.hc?v.hc.replace(/@K/g,k):v.h)||'<span class="cmpNo">—</span>'}</div>`).join('');
   });
   h+='</div>';T.innerHTML=h;
 }
 function abrir(){tabla();if(!$('dlgCmp').open)$('dlgCmp').showModal();$('dlgCmp').scrollTo(0,0)}
 $('cmpFab').onclick=abrir;$('dlg').addEventListener('close',()=>{window.__desdeCmp=false});
-const COLS=new Set();let SOLO=false;$('cmpDifB').onclick=()=>{SOLO=!SOLO;$('cmpDifB').setAttribute('aria-pressed',SOLO);$('cmpDifB').classList.toggle('on',SOLO);tabla()};
+const COLS=new Set(),SEL={};let SOLO=false;$('cmpDifB').onclick=()=>{SOLO=!SOLO;$('cmpDifB').setAttribute('aria-pressed',SOLO);$('cmpDifB').classList.toggle('on',SOLO);tabla()};
 $('cmpVac').onclick=()=>{CMP=[];pintar();$('dlgCmp').close()};
 $('dlgCmp').addEventListener('click',e=>{
-  const tg=e.target.closest('.cmpT1,.cmpC.col');if(tg){const k=tg.dataset.k;COLS.has(k)?COLS.delete(k):COLS.add(k);tabla();return}
+  const sc=e.target.closest('.cmpSel');if(sc){
+    const it=CMP.find(x=>key(x.m,x.c)===sc.dataset.s),u=it&&resolver(it);if(u){
+      const vs=u.vars,a=sc.dataset.a,x=sc.dataset.v;
+      const k0=SEL[sc.dataset.s],i0=(k0!=null&&k0<vs.length)?k0:Math.max(0,vs.findIndex(v=>v===u.p||(v.ci&&v.ci===u.p.ci&&v.c2===u.p.c2)));
+      const cur=(vs[i0]||u.p).med||[];
+      const tiene_=v=>v.med.some(z=>z[0]===a&&z[1]===x);
+      const otros=v=>cur.every(z=>z[0]===a||v.med.some(w=>w[0]===z[0]&&w[1]===z[1]));
+      let j=vs.findIndex(v=>tiene_(v)&&otros(v));if(j<0)j=vs.findIndex(tiene_);
+      if(j>=0){SEL[sc.dataset.s]=j;const y=$('dlgCmp').scrollTop;tabla();$('dlgCmp').scrollTop=y}
+    }return}
+  const tg=e.target.closest('.cmpT1,.cmpMasC');if(tg){const k=tg.dataset.k;COLS.has(k)?COLS.delete(k):COLS.add(k);tabla();return}
   const q=e.target.closest('.cmpQ');if(q){const [m,c]=q.dataset.q.split('|');alternar(m,c);return}
   const v=e.target.closest('.cmpV');if(v){window.__desdeCmp=true;$('dlgCmp').close();detalle(v.dataset.m,v.dataset.c,v.dataset.g?'1':undefined)}
   if(e.target===$('dlgCmp'))$('dlgCmp').close();
@@ -2879,10 +2976,35 @@ $('dlgCmp').addEventListener('click',e=>{
 $('dlgCmp').querySelectorAll('[data-ico]').forEach(b=>icono(b,b.dataset.ico));
 $('dlgCmp').querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>$('dlgCmp').close());
 $('dlgCmp').addEventListener('close',()=>{if(!CMP.length)$('cmpFab').hidden=true});
+/* ficha: demasiadas medidas -> mostrar solo las primeras y botón "Ver más medidas" */
+const EXPM=new Set();
+function limitaMedidas(){
+  const LIM=matchMedia('(max-width:800px)').matches?8:12;
+  document.querySelectorAll('#dc .det .chips').forEach(c=>{
+    if(c.dataset.lim)return;c.dataset.lim='1';
+    const ch=[...c.querySelectorAll(':scope>.chip')];
+    if(ch.length<=LIM+2)return;
+    const sig=ch.length+'|'+ch.slice(0,3).map(x=>x.textContent).join('|');
+    const selI=ch.findIndex(x=>x.classList.contains('on'));
+    const abierto=EXPM.has(sig)||selI>=LIM;
+    ch.forEach((x,i)=>{if(i>=LIM)x.classList.add('xt')});
+    c.classList.toggle('abierto',abierto);
+    const b=document.createElement('button');b.type='button';b.className='medMas';b.dataset.sig=sig;b.dataset.n=ch.length-LIM;
+    const pon=()=>{const o=c.classList.contains('abierto');b.setAttribute('aria-expanded',o);b.innerHTML=o?'Ver menos medidas':'Ver más medidas <span>+'+b.dataset.n+'</span>'};
+    pon();
+    b.onclick=e=>{e.stopPropagation();const o=c.classList.toggle('abierto');o?EXPM.add(sig):EXPM.delete(sig);pon()};
+    c.insertAdjacentElement('afterend',b);
+  });
+}
+new MutationObserver(limitaMedidas).observe($('dc'),{childList:true});
+$('dlg').addEventListener('close',()=>EXPM.clear());
 /* al recargar datos o reiniciar por inactividad */
 window.cmpLimpiar=()=>{CMP=[];pintar()};
 const _cl=cotLimpiar;cotLimpiar=function(){_cl();cmpLimpiar()};
 })();
+</script>
+<script>
+document.querySelectorAll('#ayuda .acciones').forEach(r=>r.addEventListener('click',e=>{const b=r.querySelector('button');if(b&&!e.target.closest('button'))b.click()}));
 </script>
 </body>
 </html>
